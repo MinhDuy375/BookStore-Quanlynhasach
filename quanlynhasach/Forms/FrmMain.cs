@@ -82,6 +82,8 @@ namespace QuanLyNhaSach.Forms
             this.mnuNghiepVu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { this.mnuNhapSach, this.mnuBanSach });
 
             this.mnuNhapSach.Text = "Nhập sách";
+
+            this.mnuBanSach.Click += MnuBanSach_Click;
             this.mnuBanSach.Text = "Bán sách";
 
             // 4. Báo cáo
@@ -124,6 +126,12 @@ namespace QuanLyNhaSach.Forms
         {
             // Mở form Sách
             FrmSach frm = new FrmSach();
+            frm.ShowDialog();
+        }
+
+        private void MnuBanSach_Click(object sender, EventArgs e)
+        {
+            FrmBanHang frm = new FrmBanHang();
             frm.ShowDialog();
         }
     }
