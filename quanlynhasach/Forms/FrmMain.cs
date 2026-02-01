@@ -61,7 +61,7 @@ namespace QuanLyNhaSach.Forms
             this.mnuHeThong.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { this.mnuDangXuat, this.mnuThoat });
 
             this.mnuDangXuat.Text = "Đăng xuất";
-            this.mnuDangXuat.Click += MnuDangXuat_Click; 
+            this.mnuDangXuat.Click += MnuDangXuat_Click;
 
             this.mnuThoat.Text = "Thoát";
             this.mnuThoat.Click += (s, e) => Application.Exit();
@@ -82,13 +82,14 @@ namespace QuanLyNhaSach.Forms
             this.mnuNghiepVu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { this.mnuNhapSach, this.mnuBanSach });
 
             this.mnuNhapSach.Text = "Nhập sách";
+            this.mnuNhapSach.Click += MnuNhapSach_Click;
 
             this.mnuBanSach.Click += MnuBanSach_Click;
             this.mnuBanSach.Text = "Bán sách";
 
             // 4. Báo cáo
             this.mnuBaoCao.Text = "Báo cáo - Thống kê";
-
+            this.mnuBaoCao.Click += MnuBaoCao_Click;
             // Form Settings
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.menuStrip1);
@@ -132,6 +133,18 @@ namespace QuanLyNhaSach.Forms
         private void MnuBanSach_Click(object sender, EventArgs e)
         {
             FrmBanHang frm = new FrmBanHang();
+            frm.ShowDialog();
+        }
+
+        private void MnuNhapSach_Click(object sender, EventArgs e)
+        {
+            FrmNhapSach frm = new FrmNhapSach();
+            frm.ShowDialog();
+        }
+
+        private void MnuBaoCao_Click(object sender, EventArgs e)
+        {
+            FrmBaoCao frm = new FrmBaoCao();
             frm.ShowDialog();
         }
     }

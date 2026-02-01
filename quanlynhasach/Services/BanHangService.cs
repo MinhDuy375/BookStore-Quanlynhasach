@@ -9,17 +9,14 @@ namespace QuanLyNhaSach.Services
 {
     public class BanHangService
     {
-        public DataTable GetSachBan()
+        // Lấy danh sách thể loại để đổ vào ComboBox lọc
+        public DataTable GetTheLoai()
         {
-            string sql = @"
-                SELECT MaSach, TenSach, GiaBan, SoLuongTon, TheLoai.TenTL 
-                FROM Sach 
-                JOIN TheLoai ON Sach.MaTL = TheLoai.MaTL
-                WHERE Sach.TrangThai = 1 AND Sach.SoLuongTon > 0";
-            return Database.Query(sql);
+            return Database.Query("SELECT * FROM TheLoai");
         }
 
-        public DataTable SearchSach(string keyword)
+        // Tìm kiếm kết hợp từ khóa và mã thể loại
+        public DataTable SearchSach(string keyword, int maTL = -1)
         {
             string sql = @"
                 SELECT MaSach, TenSach, GiaBan, SoLuongTon, TheLoai.TenTL 
@@ -27,10 +24,21 @@ namespace QuanLyNhaSach.Services
                 JOIN TheLoai ON Sach.MaTL = TheLoai.MaTL
                 WHERE Sach.TrangThai = 1 
                   AND (TenSach LIKE @Key OR MaVach LIKE @Key)";
-            return Database.Query(sql, new MySqlParameter("@Key", "%" + keyword + "%"));
+
+            List<MySqlParameter> parameters = new List<MySqlParameter>();
+            parameters.Add(new MySqlParameter("@Key", "%" + keyword + "%"));
+
+            // Nếu maTL > 0 tức là có chọn lọc theo thể loại
+            if (maTL > 0)
+            {
+                sql += " AND Sach.MaTL = @MaTL";
+                parameters.Add(new MySqlParameter("@MaTL", maTL));
+            }
+
+            return Database.Query(sql, parameters.ToArray());
         }
 
-        // 3. Xử lý Thanh toán (Transaction quan trọng)
+        // Giữ nguyên hàm ThanhToan (Lưu ý: Đã giữ lại code trừ kho trong C#, bạn nhớ xóa Trigger trong DB nhé)
         public bool ThanhToan(int maNV, List<CartItem> gioHang, string hinhThucTT, decimal tongTien, out int maHDMoi)
         {
             maHDMoi = -1;
@@ -41,23 +49,21 @@ namespace QuanLyNhaSach.Services
                 {
                     try
                     {
-                        // B1: Tạo Hóa Đơn
+                        // 1. Tạo Hóa Đơn
                         string sqlHD = @"INSERT INTO HoaDon(NgayLap, MaNV, TongTien, GhiChu) 
                                          VALUES(NOW(), @MaNV, @TongTien, @GhiChu);
-                                         SELECT LAST_INSERT_ID();"; // Lấy ID vừa tạo
+                                         SELECT LAST_INSERT_ID();";
 
                         MySqlCommand cmdHD = new MySqlCommand(sqlHD, conn, trans);
                         cmdHD.Parameters.AddWithValue("@MaNV", maNV);
                         cmdHD.Parameters.AddWithValue("@TongTien", tongTien);
                         cmdHD.Parameters.AddWithValue("@GhiChu", "TT: " + hinhThucTT);
 
-                        // ExecuteScalar trả về ID của hóa đơn mới
                         maHDMoi = Convert.ToInt32(cmdHD.ExecuteScalar());
 
-                        // B2: Lưu Chi Tiết & Trừ Kho
+                        // 2. Lưu Chi Tiết & Trừ Kho
                         foreach (var item in gioHang)
                         {
-                            // Lưu chi tiết
                             string sqlCT = @"INSERT INTO ChiTietHoaDon(MaHD, MaSach, SoLuong, DonGia, ThanhTien)
                                              VALUES(@MaHD, @MaSach, @SL, @Gia, @ThanhTien)";
                             MySqlCommand cmdCT = new MySqlCommand(sqlCT, conn, trans);
@@ -68,7 +74,7 @@ namespace QuanLyNhaSach.Services
                             cmdCT.Parameters.AddWithValue("@ThanhTien", item.ThanhTien);
                             cmdCT.ExecuteNonQuery();
 
-                            // Trừ tồn kho (Quan trọng)
+                            // Trừ tồn kho tại đây
                             string sqlUpdateKho = "UPDATE Sach SET SoLuongTon = SoLuongTon - @SL WHERE MaSach = @MaSach";
                             MySqlCommand cmdKho = new MySqlCommand(sqlUpdateKho, conn, trans);
                             cmdKho.Parameters.AddWithValue("@SL", item.SoLuong);
@@ -76,13 +82,11 @@ namespace QuanLyNhaSach.Services
                             cmdKho.ExecuteNonQuery();
                         }
 
-                        // Nếu chạy đến đây không lỗi thì Commit (Lưu thật)
                         trans.Commit();
                         return true;
                     }
                     catch (Exception)
                     {
-                        // Có lỗi thì Rollback (Hoàn tác sạch sẽ)
                         trans.Rollback();
                         throw;
                     }

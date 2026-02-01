@@ -2,8 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\quanlynhasach",
-    "\\quanlynhasach\\Forms"
+    "\\quanlynhasach\\Data",
+    "\\quanlynhasach\\Models"
   ],
-  "SelectedNode": "\\.gitignore",
+  "SelectedNode": "\\quanlynhasach.slnx",
   "PreviewInSolutionExplorer": false
 }
