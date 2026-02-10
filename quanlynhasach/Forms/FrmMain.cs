@@ -1,6 +1,7 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using quanlynhasach.Forms;
 using QuanLyNhaSach.Utils;
+using System;
+using System.Windows.Forms;
 
 namespace QuanLyNhaSach.Forms
 {
@@ -20,6 +21,8 @@ namespace QuanLyNhaSach.Forms
         private ToolStripMenuItem mnuNghiepVu;
         private ToolStripMenuItem mnuNhapSach;
         private ToolStripMenuItem mnuBanSach;
+        // 1. Khai báo thêm menu Quản lý hóa đơn
+        private ToolStripMenuItem mnuQuanLyHoaDon;
 
         private ToolStripMenuItem mnuBaoCao;
 
@@ -44,6 +47,8 @@ namespace QuanLyNhaSach.Forms
             this.mnuNghiepVu = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuNhapSach = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuBanSach = new System.Windows.Forms.ToolStripMenuItem();
+            // 2. Khởi tạo object menu mới
+            this.mnuQuanLyHoaDon = new System.Windows.Forms.ToolStripMenuItem();
 
             this.mnuBaoCao = new System.Windows.Forms.ToolStripMenuItem();
 
@@ -71,7 +76,7 @@ namespace QuanLyNhaSach.Forms
             this.mnuDanhMuc.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { this.mnuSach, this.mnuTheLoai, this.mnuTacGia, this.mnuNhanVien });
 
             this.mnuSach.Text = "Sách";
-            this.mnuSach.Click += MnuSach_Click; // Sự kiện mở form Sách
+            this.mnuSach.Click += MnuSach_Click;
 
             this.mnuTheLoai.Text = "Thể loại";
             this.mnuTacGia.Text = "Tác giả";
@@ -79,17 +84,27 @@ namespace QuanLyNhaSach.Forms
 
             // 3. Nghiệp vụ
             this.mnuNghiepVu.Text = "Nghiệp vụ";
-            this.mnuNghiepVu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { this.mnuNhapSach, this.mnuBanSach });
+            // 3. Thêm mnuQuanLyHoaDon vào danh sách DropDownItems
+            this.mnuNghiepVu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                this.mnuNhapSach,
+                this.mnuBanSach,
+                this.mnuQuanLyHoaDon
+            });
 
             this.mnuNhapSach.Text = "Nhập sách";
             this.mnuNhapSach.Click += MnuNhapSach_Click;
 
-            this.mnuBanSach.Click += MnuBanSach_Click;
             this.mnuBanSach.Text = "Bán sách";
+            this.mnuBanSach.Click += MnuBanSach_Click;
 
-            // 4. Báo cáo
+            // 4. Cấu hình menu Quản lý hóa đơn
+            this.mnuQuanLyHoaDon.Text = "Quản lý Hóa đơn";
+            this.mnuQuanLyHoaDon.Click += MnuQuanLyHoaDon_Click;
+
+            // 5. Báo cáo
             this.mnuBaoCao.Text = "Báo cáo - Thống kê";
             this.mnuBaoCao.Click += MnuBaoCao_Click;
+
             // Form Settings
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.menuStrip1);
@@ -99,11 +114,13 @@ namespace QuanLyNhaSach.Forms
             this.Text = "Phần mềm Quản lý Nhà sách";
             this.Load += FrmMain_Load;
         }
+
         private void MnuDangXuat_Click(object sender, EventArgs e)
         {
             Session.CurrentUser = null;
             this.Close();
         }
+
         private void FrmMain_Load(object sender, EventArgs e)
         {
             if (Session.CurrentUser != null)
@@ -119,13 +136,12 @@ namespace QuanLyNhaSach.Forms
             if (!Session.IsAdmin())
             {
                 mnuNhanVien.Enabled = false;
-                mnuBaoCao.Enabled = false;
+                // mnuBaoCao.Enabled = false; // Có thể mở cái này nếu muốn nhân viên xem báo cáo
             }
         }
 
         private void MnuSach_Click(object sender, EventArgs e)
         {
-            // Mở form Sách
             FrmSach frm = new FrmSach();
             frm.ShowDialog();
         }
@@ -145,6 +161,14 @@ namespace QuanLyNhaSach.Forms
         private void MnuBaoCao_Click(object sender, EventArgs e)
         {
             FrmBaoCao frm = new FrmBaoCao();
+            frm.ShowDialog();
+        }
+
+        // 5. Hàm xử lý sự kiện mở form Hóa đơn
+        private void MnuQuanLyHoaDon_Click(object sender, EventArgs e)
+        {
+            // Kiểm tra xem đã tạo Form này chưa, nếu chưa thì tạo file FrmQuanLyHoaDon.cs như bài trước
+            FrmQuanLyHoaDon frm = new FrmQuanLyHoaDon();
             frm.ShowDialog();
         }
     }

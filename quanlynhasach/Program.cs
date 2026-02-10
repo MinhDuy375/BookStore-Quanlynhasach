@@ -1,4 +1,6 @@
+﻿using OfficeOpenXml;
 using QuanLyNhaSach.Forms;
+using QuestPDF.Infrastructure;
 using System.Globalization;
 using System.Threading;
 using System.Windows.Forms;
@@ -13,6 +15,11 @@ namespace quanlynhasach
         [STAThread]
         static void Main()
         {
+            // 1. Cấu hình Excel (EPPlus) - Miễn phí phi thương mại
+            ExcelPackage.License.SetNonCommercialPersonal("HocTap");
+
+            // 2. Cấu hình PDF (QuestPDF) - Miễn phí cộng đồng
+            QuestPDF.Settings.License = LicenseType.Community;
 
             CultureInfo culture = new CultureInfo("vi-VN");
             Thread.CurrentThread.CurrentCulture = culture;

@@ -51,13 +51,25 @@
         "net10.0-windows7.0": {
           "targetAlias": "net10.0-windows",
           "dependencies": {
+            "EPPlus": {
+              "target": "Package",
+              "version": "[8.4.2, )"
+            },
+            "Guna.UI2.WinForms": {
+              "target": "Package",
+              "version": "[2.0.4.7, )"
+            },
             "HIC.System.Windows.Forms.DataVisualization": {
               "target": "Package",
               "version": "[1.0.1, )"
             },
             "MySql.Data": {
               "target": "Package",
-              "version": "[9.5.0, )"
+              "version": "[9.6.0, )"
+            },
+            "QuestPDF": {
+              "target": "Package",
+              "version": "[2025.12.4, )"
             }
           },
           "imports": [

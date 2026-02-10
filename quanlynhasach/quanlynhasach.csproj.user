@@ -19,6 +19,9 @@
     <Compile Update="Forms\FrmQRThanhToan.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FrmQuanLyHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FrmSach.cs">
       <SubType>Form</SubType>
     </Compile>
