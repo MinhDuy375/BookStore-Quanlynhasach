@@ -1,20 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ADMIN\\source\\repos\\quanlynhasach\\quanlynhasach\\quanlynhasach.csproj": {}
+    "D:\\BookStore-Quanlynhasach\\quanlynhasach\\quanlynhasach.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ADMIN\\source\\repos\\quanlynhasach\\quanlynhasach\\quanlynhasach.csproj": {
+    "D:\\BookStore-Quanlynhasach\\quanlynhasach\\quanlynhasach.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ADMIN\\source\\repos\\quanlynhasach\\quanlynhasach\\quanlynhasach.csproj",
+        "projectUniqueName": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\quanlynhasach.csproj",
         "projectName": "quanlynhasach",
-        "projectPath": "C:\\Users\\ADMIN\\source\\repos\\quanlynhasach\\quanlynhasach\\quanlynhasach.csproj",
-        "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ADMIN\\source\\repos\\quanlynhasach\\quanlynhasach\\obj\\",
+        "projectPath": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\quanlynhasach.csproj",
+        "packagesPath": "C:\\Users\\NguyenKien\\.nuget\\packages\\",
+        "outputPath": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\NguyenKien\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -22,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -74,7 +79,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.101/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
