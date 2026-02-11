@@ -11,7 +11,7 @@ namespace QuanLyNhaSach.Services
         public DataTable GetInvoices(DateTime fromDate, DateTime toDate, string keyword, string paymentMethod)
         {
             string sql = @"SELECT h.MaHD, h.NgayLap, nv.HoTen AS NhanVien, kh.HoTen AS KhachHang, 
-                                  h.TongTien, h.PhuongThucThanhToan, h.TrangThai 
+                                  h.TongTien, h.PhuongThucThanhToan, h.TrangThai, h.GhiChu
                            FROM hoadon h
                            LEFT JOIN nhanvien nv ON h.MaNV = nv.MaNV
                            LEFT JOIN khachhang kh ON h.MaKH = kh.MaKH

@@ -82,87 +82,99 @@ namespace QuanLyNhaSach.Utils
         }
 
         // --- PHẦN 2: XUẤT PDF (Giữ nguyên) ---
-        public static void ExportInvoicePdf(DataRow invoiceInfo, DataTable cartItems, string filePath)
+        public static void ExportListPdf(DataTable dt, string filePath, string title)
         {
             if (IsFileLocked(filePath)) throw new Exception("File PDF đang mở. Vui lòng đóng lại!");
 
-            int maHD = Convert.ToInt32(invoiceInfo["MaHD"]);
-            DateTime ngayLap = Convert.ToDateTime(invoiceInfo["NgayLap"]);
-            string tenKH = invoiceInfo["KhachHang"] != DBNull.Value ? invoiceInfo["KhachHang"].ToString() : "Khách lẻ";
-            double tongTien = Convert.ToDouble(invoiceInfo["TongTien"]);
+            QuestPDF.Settings.License = LicenseType.Community;
 
             Document.Create(container =>
             {
                 container.Page(page =>
                 {
-                    page.Size(PageSizes.A5);
+                    // Xuất danh sách nên để khổ A4 nằm ngang (Landscape) cho rộng rãi
+                    page.Size(PageSizes.A4.Landscape());
                     page.Margin(1, Unit.Centimetre);
-                    page.DefaultTextStyle(x => x.FontSize(10).FontFamily("Arial"));
+                    page.DefaultTextStyle(x => x.FontSize(9).FontFamily("Arial"));
 
-                    page.Header().Row(row =>
+                    // 1. Tiêu đề (Giống Excel A1)
+                    page.Header().Column(col =>
                     {
-                        row.RelativeItem().Column(col =>
-                        {
-                            col.Item().Text("NHÀ SÁCH BOOKSTORE").SemiBold().FontSize(16).FontColor(Colors.Blue.Medium);
-                            col.Item().Text("Địa chỉ: 123 Đường Nguyễn Văn Cừ, Q.5, TP.HCM");
-                        });
-                        row.ConstantItem(120).AlignRight().Column(col =>
-                        {
-                            col.Item().Text($"HÓA ĐƠN #{maHD}").Bold().FontSize(12);
-                            col.Item().Text($"{ngayLap:dd/MM/yyyy HH:mm}").FontSize(9);
-                        });
+                        col.Item().AlignCenter().Text(title.ToUpper()).FontSize(16).Bold().FontColor(Colors.Blue.Medium);
+                        col.Item().AlignCenter().Text($"Ngày xuất: {DateTime.Now:dd/MM/yyyy HH:mm}").Italic().FontSize(9);
+                        col.Item().PaddingVertical(10).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
                     });
 
-                    page.Content().PaddingVertical(10).Column(col =>
+                    // 2. Nội dung bảng (Đổ dữ liệu từ DataTable)
+                    page.Content().Table(table =>
                     {
-                        col.Item().PaddingBottom(5).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
-                        col.Item().Text(text => { text.Span("Khách hàng: ").Bold(); text.Span(tenKH); });
-                        col.Item().PaddingVertical(5);
+                        int columnCount = dt.Columns.Count;
 
-                        col.Item().Table(table =>
+                        // Tự động định nghĩa số cột dựa trên DataTable
+                        table.ColumnsDefinition(columns =>
                         {
-                            table.ColumnsDefinition(columns =>
+                            for (int i = 0; i < columnCount; i++)
                             {
-                                columns.ConstantColumn(30);
-                                columns.RelativeColumn(4);
-                                columns.RelativeColumn(1);
-                                columns.RelativeColumn(2);
-                                columns.RelativeColumn(2);
-                            });
-
-                            table.Header(header =>
-                            {
-                                header.Cell().Element(CellStyle).Text("#").Bold();
-                                header.Cell().Element(CellStyle).Text("Tên Sách").Bold();
-                                header.Cell().Element(CellStyle).AlignRight().Text("SL").Bold();
-                                header.Cell().Element(CellStyle).AlignRight().Text("Đơn Giá").Bold();
-                                header.Cell().Element(CellStyle).AlignRight().Text("Thành Tiền").Bold();
-                                static IContainer CellStyle(IContainer c) => c.BorderBottom(1).BorderColor(Colors.Black).Padding(2);
-                            });
-
-                            int stt = 1;
-                            foreach (DataRow item in cartItems.Rows)
-                            {
-                                table.Cell().Element(ItemStyle).Text(stt++);
-                                table.Cell().Element(ItemStyle).Text(item["TenSach"].ToString());
-                                table.Cell().Element(ItemStyle).AlignRight().Text(item["SoLuong"].ToString());
-                                table.Cell().Element(ItemStyle).AlignRight().Text($"{Convert.ToDouble(item["DonGia"]):N0}");
-                                table.Cell().Element(ItemStyle).AlignRight().Text($"{Convert.ToDouble(item["ThanhTien"]):N0}");
-                                static IContainer ItemStyle(IContainer c) => c.BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(2);
+                                // Cột STT cho nhỏ, các cột khác chia đều
+                                if (i == 0) columns.ConstantColumn(30);
+                                else columns.RelativeColumn();
                             }
                         });
 
-                        col.Item().PaddingTop(10).AlignRight().Text($"Tổng cộng: {tongTien:N0} VNĐ").Bold().FontSize(14).FontColor(Colors.Red.Medium);
+                        // 3. Tạo Header bảng (Giống hàng 3 trong Excel)
+                        table.Header(header =>
+                        {
+                            foreach (DataColumn col in dt.Columns)
+                            {
+                                header.Cell().Element(HeaderStyle).Text(col.ColumnName).Bold();
+                            }
+
+                            static IContainer HeaderStyle(IContainer c) =>
+                                c.Background(Colors.LightBlue.Lighten2).Border(1).BorderColor(Colors.Grey.Lighten1).AlignCenter().Padding(5);
+                        });
+
+                        // 4. Đổ dữ liệu Rows
+                        foreach (DataRow row in dt.Rows)
+                        {
+                            foreach (DataColumn col in dt.Columns)
+                            {
+                                var cell = table.Cell().Element(CellStyle);
+                                string value = "";
+
+                                // Xử lý định dạng theo tên cột (Giống logic Excel của bạn)
+                                if (col.ColumnName == "NgayLap" && row[col] != DBNull.Value)
+                                {
+                                    value = Convert.ToDateTime(row[col]).ToString("dd/MM/yyyy HH:mm");
+                                    cell.AlignCenter().Text(value);
+                                }
+                                else if (col.ColumnName == "TongTien" && row[col] != DBNull.Value)
+                                {
+                                    value = string.Format("{0:N0}", row[col]);
+                                    cell.AlignRight().Text(value);
+                                }
+                                else
+                                {
+                                    value = row[col]?.ToString() ?? "";
+                                    cell.Text(value);
+                                }
+                            }
+
+                            static IContainer CellStyle(IContainer c) =>
+                                c.Border(1).BorderColor(Colors.Grey.Lighten3).PaddingHorizontal(5).PaddingVertical(2).AlignMiddle();
+                        }
                     });
 
+                    // 5. Chân trang
                     page.Footer().AlignCenter().Text(x =>
                     {
-                        x.Span("Cảm ơn quý khách!");
+                        x.Span("Trang ");
+                        x.CurrentPageNumber();
                     });
                 });
             })
             .GeneratePdf(filePath);
 
+            // Mở file sau khi xuất
             Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
         }
 

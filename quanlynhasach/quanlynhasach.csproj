@@ -13,6 +13,7 @@
     <PackageReference Include="EPPlus" Version="8.4.2" />
     <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.7" />
     <PackageReference Include="HIC.System.Windows.Forms.DataVisualization" Version="1.0.1" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3719.77" />
     <PackageReference Include="MySql.Data" Version="9.6.0" />
     <PackageReference Include="QuestPDF" Version="2025.12.4" />
   </ItemGroup>

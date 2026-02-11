@@ -25,5 +25,8 @@
     <Compile Update="Forms\FrmSach.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FrmXemHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

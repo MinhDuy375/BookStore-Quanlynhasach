@@ -7,12 +7,40 @@
       "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmquanlyhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\forms\\frmquanlyhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmquanlyhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\quanlynhasach.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\quanlynhasach.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\forms\\frmxemhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmxemhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\forms\\frmxemhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmxemhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\utils\\exporthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\utils\\exporthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\services\\invoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\services\\invoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|D:\\BookStore-Quanlynhasach\\quanlynhasach\\forms\\frmquanlyhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmquanlyhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|D:\\BookStore-Quanlynhasach\\quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -29,18 +57,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|D:\\BookStore-Quanlynhasach\\quanlynhasach\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|D:\\BookStore-Quanlynhasach\\quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\forms\\frmbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|d:\\bookstore-quanlynhasach\\quanlynhasach\\services\\invoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{97DE9E7D-99B9-874E-0D31-C088A4EA469F}|quanlynhasach\\quanlynhasach.csproj|solutionrelative:quanlynhasach\\services\\invoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,23 +66,66 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ReportService.cs",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Services\\ReportService.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Services\\ReportService.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Services\\ReportService.cs",
+              "RelativeToolTip": "quanlynhasach\\Services\\ReportService.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-11T18:56:45.828Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmXemHoaDon.cs [Design]",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmXemHoaDon.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmXemHoaDon.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmXemHoaDon.cs [Design]",
+              "RelativeToolTip": "quanlynhasach\\Forms\\FrmXemHoaDon.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-11T18:38:31.849Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmXemHoaDon.cs",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmXemHoaDon.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmXemHoaDon.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmXemHoaDon.cs",
+              "RelativeToolTip": "quanlynhasach\\Forms\\FrmXemHoaDon.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAQwCwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-11T18:15:47.208Z",
+              "EditorCaption": ""
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "FrmQuanLyHoaDon.cs [Design]",
-              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
-              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
-              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs [Design]",
-              "RelativeToolTip": "quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T08:49:58.061Z",
-              "EditorCaption": " [Design]"
+              "Title": "quanlynhasach",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\quanlynhasach.csproj",
+              "RelativeDocumentMoniker": "quanlynhasach\\quanlynhasach.csproj",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\quanlynhasach.csproj",
+              "RelativeToolTip": "quanlynhasach\\quanlynhasach.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-11T17:32:09.089Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -76,14 +135,14 @@
               "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
               "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
               "RelativeToolTip": "quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAswHQAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-10T07:00:07.812Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 10,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Program.cs",
               "RelativeDocumentMoniker": "quanlynhasach\\Program.cs",
@@ -96,19 +155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "FrmLogin.cs [Design]",
-              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmLogin.cs",
-              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmLogin.cs",
-              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmLogin.cs [Design]",
-              "RelativeToolTip": "quanlynhasach\\Forms\\FrmLogin.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T06:34:34.171Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 11,
               "Title": "FrmMain.cs",
               "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmMain.cs",
               "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmMain.cs",
@@ -121,7 +168,70 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ExportHelper.cs",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Utils\\ExportHelper.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Utils\\ExportHelper.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Utils\\ExportHelper.cs",
+              "RelativeToolTip": "quanlynhasach\\Utils\\ExportHelper.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAADwv4QAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T06:18:32.231Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "InvoiceService.cs",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Services\\InvoiceService.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Services\\InvoiceService.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Services\\InvoiceService.cs",
+              "RelativeToolTip": "quanlynhasach\\Services\\InvoiceService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T06:16:16.185Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FrmBaoCao.cs",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmBaoCao.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmBaoCao.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmBaoCao.cs",
+              "RelativeToolTip": "quanlynhasach\\Forms\\FrmBaoCao.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-01T10:01:34.463Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FrmQuanLyHoaDon.cs [Design]",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs [Design]",
+              "RelativeToolTip": "quanlynhasach\\Forms\\FrmQuanLyHoaDon.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T08:49:58.061Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FrmLogin.cs [Design]",
+              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmLogin.cs",
+              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmLogin.cs",
+              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmLogin.cs [Design]",
+              "RelativeToolTip": "quanlynhasach\\Forms\\FrmLogin.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T06:34:34.171Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "FrmMain.cs [Design]",
               "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmMain.cs",
               "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmMain.cs",
@@ -133,7 +243,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "FrmBaoCao.cs [Design]",
               "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmBaoCao.cs",
               "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmBaoCao.cs",
@@ -142,45 +252,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-10T06:27:54.601Z",
               "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ExportHelper.cs",
-              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Utils\\ExportHelper.cs",
-              "RelativeDocumentMoniker": "quanlynhasach\\Utils\\ExportHelper.cs",
-              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Utils\\ExportHelper.cs",
-              "RelativeToolTip": "quanlynhasach\\Utils\\ExportHelper.cs",
-              "ViewState": "AgIAAJMAAAAAAAAAAAAkwLYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T06:18:32.231Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "InvoiceService.cs",
-              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Services\\InvoiceService.cs",
-              "RelativeDocumentMoniker": "quanlynhasach\\Services\\InvoiceService.cs",
-              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Services\\InvoiceService.cs",
-              "RelativeToolTip": "quanlynhasach\\Services\\InvoiceService.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAwwBUAAABHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T06:16:16.185Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "FrmBaoCao.cs",
-              "DocumentMoniker": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmBaoCao.cs",
-              "RelativeDocumentMoniker": "quanlynhasach\\Forms\\FrmBaoCao.cs",
-              "ToolTip": "D:\\BookStore-Quanlynhasach\\quanlynhasach\\Forms\\FrmBaoCao.cs",
-              "RelativeToolTip": "quanlynhasach\\Forms\\FrmBaoCao.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-01T10:01:34.463Z",
-              "EditorCaption": ""
             }
           ]
         }
