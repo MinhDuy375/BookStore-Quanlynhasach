@@ -48,6 +48,8 @@ namespace quanlynhasach.Forms
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
@@ -62,6 +64,7 @@ namespace quanlynhasach.Forms
             btnSearch = new Guna.UI2.WinForms.Guna2Button();
             btnExportExcel = new Guna.UI2.WinForms.Guna2Button();
             btnPrintPDF = new Guna.UI2.WinForms.Guna2Button();
+            btnHuyHD = new Guna.UI2.WinForms.Guna2Button();
             MaHD = new DataGridViewTextBoxColumn();
             NgayLap = new DataGridViewTextBoxColumn();
             KhachHang = new DataGridViewTextBoxColumn();
@@ -77,6 +80,7 @@ namespace quanlynhasach.Forms
             // 
             dtpFrom.BorderRadius = 3;
             dtpFrom.Checked = true;
+            dtpFrom.Cursor = Cursors.Hand;
             dtpFrom.CustomizableEdges = customizableEdges1;
             dtpFrom.FillColor = Color.FromArgb(0, 192, 0);
             dtpFrom.Font = new Font("Segoe UI", 9F);
@@ -94,6 +98,7 @@ namespace quanlynhasach.Forms
             // 
             dtpTo.BorderRadius = 3;
             dtpTo.Checked = true;
+            dtpTo.Cursor = Cursors.Hand;
             dtpTo.CustomizableEdges = customizableEdges3;
             dtpTo.FillColor = Color.FromArgb(0, 192, 0);
             dtpTo.Font = new Font("Segoe UI", 9F);
@@ -111,6 +116,7 @@ namespace quanlynhasach.Forms
             // 
             cboPayment.BackColor = Color.Transparent;
             cboPayment.BorderRadius = 3;
+            cboPayment.Cursor = Cursors.Hand;
             cboPayment.CustomizableEdges = customizableEdges5;
             cboPayment.DrawMode = DrawMode.OwnerDrawFixed;
             cboPayment.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -138,7 +144,9 @@ namespace quanlynhasach.Forms
             // 
             // txtSearch
             // 
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSearch.BorderRadius = 3;
+            txtSearch.Cursor = Cursors.IBeam;
             txtSearch.CustomizableEdges = customizableEdges7;
             txtSearch.DefaultText = "";
             txtSearch.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
@@ -154,14 +162,15 @@ namespace quanlynhasach.Forms
             txtSearch.PlaceholderText = "Nhập từ khóa...";
             txtSearch.SelectedText = "";
             txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            txtSearch.Size = new Size(377, 36);
+            txtSearch.Size = new Size(502, 36);
             txtSearch.TabIndex = 4;
             // 
             // dgvInvoices
             // 
             dataGridViewCellStyle1.BackColor = Color.White;
             dgvInvoices.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dgvInvoices.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle2.ForeColor = Color.White;
@@ -172,6 +181,7 @@ namespace quanlynhasach.Forms
             dgvInvoices.ColumnHeadersHeight = 40;
             dgvInvoices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dgvInvoices.Columns.AddRange(new DataGridViewColumn[] { MaHD, NgayLap, KhachHang, NhanVien, TongTien, PhuongThucThanhToan, TrangThai, GhiChu });
+            dgvInvoices.Cursor = Cursors.Hand;
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = Color.White;
             dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F);
@@ -186,7 +196,7 @@ namespace quanlynhasach.Forms
             dgvInvoices.ReadOnly = true;
             dgvInvoices.RowHeadersVisible = false;
             dgvInvoices.RowHeadersWidth = 51;
-            dgvInvoices.Size = new Size(1031, 378);
+            dgvInvoices.Size = new Size(1156, 463);
             dgvInvoices.TabIndex = 5;
             dgvInvoices.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvInvoices.ThemeStyle.AlternatingRowsStyle.Font = null;
@@ -210,10 +220,14 @@ namespace quanlynhasach.Forms
             dgvInvoices.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(231, 229, 255);
             dgvInvoices.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(71, 69, 94);
             dgvInvoices.CellDoubleClick += dgvInvoices_CellDoubleClick;
+            dgvInvoices.CellFormatting += dgvInvoices_CellFormatting;
+            dgvInvoices.SelectionChanged += dgvInvoices_SelectionChanged;
             // 
             // btnSearch
             // 
+            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSearch.BorderRadius = 5;
+            btnSearch.Cursor = Cursors.Hand;
             btnSearch.CustomizableEdges = customizableEdges9;
             btnSearch.DisabledState.BorderColor = Color.DarkGray;
             btnSearch.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -221,7 +235,7 @@ namespace quanlynhasach.Forms
             btnSearch.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnSearch.Font = new Font("Segoe UI", 9F);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(942, 12);
+            btnSearch.Location = new Point(1067, 12);
             btnSearch.Name = "btnSearch";
             btnSearch.ShadowDecoration.CustomizableEdges = customizableEdges10;
             btnSearch.Size = new Size(101, 36);
@@ -231,7 +245,9 @@ namespace quanlynhasach.Forms
             // 
             // btnExportExcel
             // 
+            btnExportExcel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnExportExcel.BorderRadius = 5;
+            btnExportExcel.Cursor = Cursors.Hand;
             btnExportExcel.CustomizableEdges = customizableEdges11;
             btnExportExcel.DisabledState.BorderColor = Color.DarkGray;
             btnExportExcel.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -240,7 +256,7 @@ namespace quanlynhasach.Forms
             btnExportExcel.FillColor = Color.FromArgb(0, 192, 0);
             btnExportExcel.Font = new Font("Segoe UI", 9F);
             btnExportExcel.ForeColor = Color.White;
-            btnExportExcel.Location = new Point(811, 439);
+            btnExportExcel.Location = new Point(937, 524);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.ShadowDecoration.CustomizableEdges = customizableEdges12;
             btnExportExcel.Size = new Size(102, 41);
@@ -250,7 +266,9 @@ namespace quanlynhasach.Forms
             // 
             // btnPrintPDF
             // 
+            btnPrintPDF.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnPrintPDF.BorderRadius = 5;
+            btnPrintPDF.Cursor = Cursors.Hand;
             btnPrintPDF.CustomizableEdges = customizableEdges13;
             btnPrintPDF.DisabledState.BorderColor = Color.DarkGray;
             btnPrintPDF.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -259,13 +277,34 @@ namespace quanlynhasach.Forms
             btnPrintPDF.FillColor = Color.FromArgb(255, 128, 0);
             btnPrintPDF.Font = new Font("Segoe UI", 9F);
             btnPrintPDF.ForeColor = Color.White;
-            btnPrintPDF.Location = new Point(928, 439);
+            btnPrintPDF.Location = new Point(1054, 524);
             btnPrintPDF.Name = "btnPrintPDF";
             btnPrintPDF.ShadowDecoration.CustomizableEdges = customizableEdges14;
             btnPrintPDF.Size = new Size(102, 41);
             btnPrintPDF.TabIndex = 8;
             btnPrintPDF.Text = "In PDF";
             btnPrintPDF.Click += btnPrintPDF_Click;
+            // 
+            // btnHuyHD
+            // 
+            btnHuyHD.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnHuyHD.BorderRadius = 5;
+            btnHuyHD.Cursor = Cursors.Hand;
+            btnHuyHD.CustomizableEdges = customizableEdges15;
+            btnHuyHD.DisabledState.BorderColor = Color.DarkGray;
+            btnHuyHD.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnHuyHD.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnHuyHD.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnHuyHD.FillColor = Color.FromArgb(192, 0, 0);
+            btnHuyHD.Font = new Font("Segoe UI", 9F);
+            btnHuyHD.ForeColor = Color.White;
+            btnHuyHD.Location = new Point(22, 524);
+            btnHuyHD.Name = "btnHuyHD";
+            btnHuyHD.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            btnHuyHD.Size = new Size(94, 41);
+            btnHuyHD.TabIndex = 9;
+            btnHuyHD.Text = "Hủy HD";
+            btnHuyHD.Click += btnHuyHD_Click;
             // 
             // MaHD
             // 
@@ -324,7 +363,7 @@ namespace quanlynhasach.Forms
             // PhuongThucThanhToan
             // 
             PhuongThucThanhToan.DataPropertyName = "PhuongThucThanhToan";
-            PhuongThucThanhToan.FillWeight = 95.95112F;
+            PhuongThucThanhToan.FillWeight = 90F;
             PhuongThucThanhToan.HeaderText = "Thanh Toán";
             PhuongThucThanhToan.MinimumWidth = 6;
             PhuongThucThanhToan.Name = "PhuongThucThanhToan";
@@ -335,7 +374,7 @@ namespace quanlynhasach.Forms
             TrangThai.DataPropertyName = "TrangThai";
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
             TrangThai.DefaultCellStyle = dataGridViewCellStyle6;
-            TrangThai.FillWeight = 30F;
+            TrangThai.FillWeight = 50F;
             TrangThai.HeaderText = "Trạng Thái";
             TrangThai.MinimumWidth = 6;
             TrangThai.Name = "TrangThai";
@@ -354,7 +393,8 @@ namespace quanlynhasach.Forms
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1055, 492);
+            ClientSize = new Size(1180, 574);
+            Controls.Add(btnHuyHD);
             Controls.Add(btnPrintPDF);
             Controls.Add(btnExportExcel);
             Controls.Add(btnSearch);
@@ -385,6 +425,7 @@ namespace quanlynhasach.Forms
         private Guna.UI2.WinForms.Guna2Button btnSearch;
         private Guna.UI2.WinForms.Guna2Button btnExportExcel;
         private Guna.UI2.WinForms.Guna2Button btnPrintPDF;
+        private Guna.UI2.WinForms.Guna2Button btnHuyHD;
         private DataGridViewTextBoxColumn MaHD;
         private DataGridViewTextBoxColumn NgayLap;
         private DataGridViewTextBoxColumn KhachHang;

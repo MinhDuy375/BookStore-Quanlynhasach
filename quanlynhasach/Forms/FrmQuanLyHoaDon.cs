@@ -1,11 +1,12 @@
-﻿using System;
-using System.Data;
-using System.Windows.Forms;
+﻿using quanlynhasach.Services;
 using QuanLyNhaSach.Services;
 using QuanLyNhaSach.Utils;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
+using System;
+using System.Data;
 using System.IO;
+using System.Windows.Forms;
 
 namespace quanlynhasach.Forms
 {
@@ -13,6 +14,7 @@ namespace quanlynhasach.Forms
     {
         // Service và biến dữ liệu
         private readonly InvoiceService _service = new InvoiceService();
+        private readonly HoaDonService _hoaDonService = new HoaDonService();    
         private DataTable _currentData;
 
         public FrmQuanLyHoaDon()
@@ -116,56 +118,6 @@ namespace quanlynhasach.Forms
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
-        // Hàm phụ trợ: Đọc số tiền thành chữ tiếng Việt
-        private string DocTienBangChu(decimal soTien)
-        {
-            if (soTien == 0) return "Không đồng";
-            string[] donVi = { "", "nghìn", "triệu", "tỷ", "nghìn tỷ", "triệu tỷ" };
-            string chuoiTien = "";
-            int i = 0;
-            long so = (long)soTien;
-
-            while (so > 0)
-            {
-                int baSo = (int)(so % 1000);
-                if (baSo > 0)
-                {
-                    string chuoiBaSo = DocBaSo(baSo);
-                    chuoiTien = chuoiBaSo + " " + donVi[i] + " " + chuoiTien;
-                }
-                so /= 1000;
-                i++;
-            }
-            // Xóa khoảng trắng thừa và viết hoa chữ cái đầu
-            chuoiTien = chuoiTien.Trim();
-            return chuoiTien.Substring(0, 1).ToUpper() + chuoiTien.Substring(1) + " đồng chẵn";
-        }
-
-        // Hàm con của hàm đọc tiền
-        private string DocBaSo(int baSo)
-        {
-            string[] chuSo = { "không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín" };
-            string ketQua = "";
-            int tram = baSo / 100;
-            int chuc = (baSo % 100) / 10;
-            int donVi = baSo % 10;
-
-            if (tram > 0 || (tram == 0 && ketQua != "")) ketQua += chuSo[tram] + " trăm";
-            if (chuc > 0)
-            {
-                if (chuc == 1) ketQua += " mười";
-                else ketQua += " " + chuSo[chuc] + " mươi";
-            }
-            else if (tram > 0 && donVi > 0) ketQua += " lẻ";
-
-            if (donVi > 0)
-            {
-                if (donVi == 1 && chuc > 1) ketQua += " mốt";
-                else if (donVi == 5 && chuc > 0) ketQua += " lăm";
-                else ketQua += " " + chuSo[donVi];
-            }
-            return ketQua;
-        }
 
         private void dgvInvoices_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -192,13 +144,121 @@ namespace quanlynhasach.Forms
                 // 5. MỞ FORM PREVIEW (Thay thế QuestPDF.Previewer)
                 FrmXemHoaDon frmPreview = new FrmXemHoaDon(filePath);
                 frmPreview.ShowDialog();
-
-                // (Tùy chọn) Xóa file sau khi xem xong nếu muốn tiết kiệm ổ cứng
-                // Nhưng thường thì cứ để đó cũng không sao vì là thư mục Temp
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi: " + ex.Message);
+            }
+        }
+        private void dgvInvoices_SelectionChanged(object sender, EventArgs e)
+        {
+            // Kiểm tra dòng hiện tại có hợp lệ và có dữ liệu không
+            if (dgvInvoices.CurrentRow != null && dgvInvoices.CurrentRow.Cells["TrangThai"].Value != DBNull.Value)
+            {
+                try
+                {
+                    // Lấy trạng thái an toàn
+                    int trangThai = Convert.ToInt32(dgvInvoices.CurrentRow.Cells["TrangThai"].Value);
+
+                    // Chỉ bật nút Hủy nếu hóa đơn đang là 1 (Hoàn thành)
+                    btnHuyHD.Enabled = (trangThai == 1);
+                }
+                catch
+                {
+                    btnHuyHD.Enabled = false;
+                }
+            }
+            else
+            {
+                btnHuyHD.Enabled = false; // Tắt nút nếu click vào dòng trống
+            }
+        }
+        private void dgvInvoices_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            // 1. Kiểm tra dòng hợp lệ
+            if (e.RowIndex < 0) return;
+
+            // 2. Lấy giá trị cột "TrangThai" của dòng hiện tại
+            var cellValue = dgvInvoices.Rows[e.RowIndex].Cells["TrangThai"].Value;
+
+            // 3. Kiểm tra an toàn (tránh lỗi Null hoặc DBNull)
+            if (cellValue != null && cellValue != DBNull.Value)
+            {
+                try
+                {
+                    int trangThai = Convert.ToInt32(cellValue);
+
+                    // 4. Nếu trạng thái là 0 (Đã hủy)
+                    if (trangThai == 0)
+                    {
+                        e.CellStyle.ForeColor = System.Drawing.Color.Red;
+                        e.CellStyle.SelectionForeColor = System.Drawing.Color.Red;
+                        e.CellStyle.Font = new System.Drawing.Font(dgvInvoices.Font, System.Drawing.FontStyle.Strikeout);
+                    }
+
+                    if (dgvInvoices.Columns[e.ColumnIndex].Name == "TrangThai")
+                    {
+                        if (trangThai == 0)
+                        {
+                            e.Value = "Đã Hủy";
+                        }
+                        else if (trangThai == 1)
+                        {
+                            e.Value = "Hoàn thành";
+                        }
+                        e.FormattingApplied = true;
+                    }
+                }
+                catch
+                {
+                    // Nếu có lỗi ép kiểu thì bỏ qua
+                }
+            }
+        }
+        private void btnHuyHD_Click(object sender, EventArgs e)
+        {
+            // 1. Kiểm tra chọn dòng
+            if (dgvInvoices.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn một hóa đơn để hủy!");
+                return;
+            }
+
+            // 2. Lấy dữ liệu an toàn
+            var row = dgvInvoices.CurrentRow;
+
+            // Kiểm tra DBNull trước khi ép kiểu để tránh lỗi
+            if (row.Cells["TrangThai"].Value == DBNull.Value) return;
+
+            int maHD = Convert.ToInt32(row.Cells["MaHD"].Value);
+            int trangThai = Convert.ToInt32(row.Cells["TrangThai"].Value);
+
+            // 3. Logic nghiệp vụ
+            if (trangThai == 0)
+            {
+                MessageBox.Show("Hóa đơn này đã được hủy rồi!");
+                return;
+            }
+
+            // 4. Xác nhận
+            var confirm = MessageBox.Show($"Bạn có chắc chắn muốn HỦY hóa đơn #{maHD}?\nThao tác này sẽ hoàn trả số lượng sách vào kho và không thể hoàn tác!",
+                                         "Xác nhận hủy hóa đơn", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.Yes)
+            {
+                try
+                {
+                    // 5. Gọi Service
+                    if (_hoaDonService.HuyHoaDon(maHD))
+                    {
+                        MessageBox.Show("Hủy hóa đơn và hoàn trả kho thành công!");
+                        LoadData();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi: " + ex.Message);
+                }
             }
         }
     }
